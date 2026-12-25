@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://khdio2-creator.github.io/adsize/sitemap.xml
