@@ -39,10 +39,10 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 aside{display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-left:1px solid var(--line)}
 #tabs{display:flex;padding:0 20px;gap:20px;border-bottom:1px solid var(--line)}
 #tabs button{border:0;border-radius:0;background:none;padding:0;min-height:48px;color:var(--dim);border-bottom:2px solid transparent;margin-bottom:-1px}#tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--ink)}
-#panel{scrollbar-width:thin;overflow-y:auto;padding:4px 20px 20px}
+#panel{scrollbar-width:thin;scrollbar-gutter:stable;overflow-y:auto;padding:4px 20px 20px}
 h2{font-size:15px;margin:20px 0 8px;font-weight:600}
 p{margin:8px 0 0;font-size:14px;color:var(--dim);line-height:1.45}p:empty{display:none}
-#specnote{white-space:pre-line}#upnote{color:var(--ink);background:var(--soft);padding:10px 12px;border-radius:10px}
+#specnote{white-space:pre-line}#upbox{min-height:104px;padding-top:4px}#upnote{color:var(--ink);background:var(--soft);padding:10px 12px;border-radius:10px}
 .row{display:flex;gap:8px;align-items:end;margin-top:12px}.row>label{flex:1}
 label{display:block;font-size:14px;color:var(--dim)}label output{float:right;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .in{width:100%;height:44px;margin-top:4px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}.in:hover{border-color:var(--dim)}
@@ -62,19 +62,20 @@ footer{padding:14px 20px 16px;border-top:1px solid var(--line);background:var(--
 footer .seg+.seg,#mode{margin-top:8px}
 #sizebox .row{margin-top:8px;align-items:stretch}#sizebox .in{margin:0;height:44px;font-weight:600}#unit{flex:none;width:112px}
 #out{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:12px;align-items:baseline}#result{margin:0;font-weight:600;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
-#fit-ok{margin:0;font-weight:500;color:var(--bad)}#fit-ok[data-ok=true]{color:var(--good)}
+#fit-ok{margin:0;font-weight:500;color:var(--bad)}#fit-ok[data-ok=true]{color:var(--good)}#fit-ok.wait{visibility:hidden}
 #save{width:100%;min-height:50px;font-size:16px;margin-top:10px}
 .drop #desk{box-shadow:inset 0 0 0 4px var(--key)}
 @media(max-width:860px){#panel,footer{padding-inline:14px}#tabs{padding-inline:14px}h1{display:none}}
 @media(max-width:660px),(max-height:620px) and (max-width:860px){header{padding:6px 10px;gap:4px}#pick{padding:0 12px}#desk{position:sticky;top:0;z-index:2;height:42vh;height:42dvh;border-bottom:1px solid var(--line)}#stage{padding:10px 16px}#views{top:8px;right:8px}#safe,#info{display:none}#name{flex:1}aside{display:block;border:0}#panel{overflow:visible}footer{box-shadow:none}#save{position:fixed;z-index:3;left:12px;right:12px;bottom:12px;width:auto;box-shadow:0 0 0 12px var(--bg),0 -1px 0 12px var(--line)}}
-#app{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 384px;height:max(620px,calc(100vh - 48px));height:max(620px,calc(100dvh - 48px));border-bottom:1px solid var(--line)}
+#app{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 384px;height:max(560px,calc(100vh - 41px));height:max(560px,calc(100dvh - 41px))}
+#bar{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;min-height:41px;padding:0 16px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}#bar a{color:inherit;text-decoration:none;padding:9px 0}#bar a:hover{color:var(--ink);text-decoration:underline}#bar span{margin-right:auto}
+#guide{display:grid;place-items:center;flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;font-weight:500;white-space:nowrap}#guide:hover{background:var(--soft)}
 @media(max-width:860px){#app{grid-template-columns:minmax(0,1fr) 336px}}
-@media(max-width:660px),(max-height:620px) and (max-width:860px){#app{display:block;height:auto}body{padding-bottom:0}.reading #save{position:static;width:100%;box-shadow:none}footer{padding-bottom:78px}.reading footer{padding-bottom:16px}}
-.read{max-width:780px;margin:0 auto;padding:56px 20px 40px;font-size:16px;line-height:1.7}.read h1{font-size:32px;line-height:1.25;letter-spacing:-.02em;white-space:normal;margin:0 0 12px}.read h2{font-size:24px;line-height:1.35;margin:56px 0 12px;letter-spacing:-.02em;font-weight:700}.read h3{font-size:18px;margin:32px 0 6px}.read p{font-size:16px;color:var(--ink);line-height:1.7;margin:8px 0 0}.read .sub{color:var(--dim)}.read a,.foot a{color:var(--key)}.read ol,.read ul{padding-left:1.3em;margin:10px 0}.read li{margin:8px 0}.read table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px;font-variant-numeric:tabular-nums}.read th,.read td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.read th{color:var(--dim);font-weight:500;font-size:14px}.read td:nth-child(n+2){white-space:nowrap}.read td:first-child{padding-right:12px}.read td small{display:block;color:var(--dim);font-size:13px;line-height:1.45}.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.jump a{padding:8px 14px;border:1px solid var(--line);border-radius:20px;color:var(--ink);text-decoration:none;font-size:15px}.foot{border-top:1px solid var(--line);padding:24px 20px 40px;text-align:center;font-size:14px;color:var(--dim)}.foot a{margin:0 10px;display:inline-block;padding:8px 0}
-</style><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"사진 크기 변환기","description":"강남언니, 바비톡, 네이버 GFA, 카카오모먼트, 모비온, 인스타그램 광고 이미지 크기를 골라 바로 맞추세요. 비율 유지, 배경 확장, 용량 지정, 한글 텍스트까지 설치 없이 무료로 쓸 수 있어요.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"url":"https://khdio2-creator.github.io/adsize/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"사진이 서버에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 사진을 열고 바꾸고 저장하는 일이 모두 보고 계신 브라우저 안에서 끝나요. 사진은 어디로도 전송되지 않아요."}},{"@type":"Question","name":"크기를 키우면 화질이 좋아지나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 비율과 색은 그대로 지키지만 원본에 없던 세밀함은 생기지 않아요. 원본보다 크게 만들면 화면에 몇 배로 키우는지 알려 드려요. 가능하면 더 큰 원본을 쓰세요."}},{"@type":"Question","name":"PNG인데 용량이 안 줄어요.","acceptedAnswer":{"@type":"Answer","text":"PNG는 품질 값이 없는 형식이에요. 용량을 지정하면 색 수를 줄여서 맞춰요. 사진이라면 JPG로 바꾸는 편이 훨씬 깨끗해요."}},{"@type":"Question","name":"아이폰 사진(HEIC)이 안 열려요.","acceptedAnswer":{"@type":"Answer","text":"크롬 같은 브라우저는 HEIC를 열지 못할 수 있어요. 사파리에서 열거나, 맥 미리보기에서 JPG로 내보낸 뒤 넣어 주세요."}},{"@type":"Question","name":"찾는 매체가 목록에 없어요.","acceptedAnswer":{"@type":"Answer","text":"가로와 세로를 직접 넣고 내 규격 추가를 누르면 다음에 목록에서 바로 고를 수 있어요. 규격은 쓰고 계신 브라우저에만 저장돼요."}}]}]</script></head><body><div id="app">
+@media(max-width:660px),(max-height:620px) and (max-width:860px){#app{display:block;height:auto}#guide{padding:0 10px;font-size:14px}}
+</style><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"사진 크기 변환기","description":"강남언니, 바비톡, 네이버 GFA, 카카오모먼트, 모비온, 인스타그램 광고 이미지 크기를 골라 바로 맞추세요. 비율 유지, 배경 확장, 용량 지정, 한글 텍스트까지 설치 없이 무료로 쓸 수 있어요.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"url":"https://khdio2-creator.github.io/adsize/"}]</script></head><body><div id="app">
 <header><h1>사진 크기 변환기</h1><button type="button" id="pick" class="main">사진 넣기</button><input type="file" id="file" accept="image/*,.heic,.heif" hidden>
 <span id="name"><input id="fname" type="text" maxlength="80" aria-label="저장할 파일 이름" title="저장할 파일 이름"><span id="ext"></span></span><span id="info"></span>
-<button type="button" id="undo" class="ico" aria-label="되돌리기" title="되돌리기" disabled><svg viewBox="0 0 24 24"><path d="M9 4 4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11H9"/></svg></button><button type="button" id="redo" class="ico" aria-label="다시 하기" title="다시 하기" disabled><svg viewBox="0 0 24 24"><path d="m15 4 5 5-5 5M20 9H10a5.5 5.5 0 0 0 0 11h5"/></svg></button></header>
+<button type="button" id="undo" class="ico" aria-label="되돌리기" title="되돌리기" disabled><svg viewBox="0 0 24 24"><path d="M9 4 4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11H9"/></svg></button><button type="button" id="redo" class="ico" aria-label="다시 하기" title="다시 하기" disabled><svg viewBox="0 0 24 24"><path d="m15 4 5 5-5 5M20 9H10a5.5 5.5 0 0 0 0 11h5"/></svg></button><a id="guide" href="guide" target="_blank" title="새 탭에서 열려요">사용 설명서</a></header>
 <div id="desk"><div class="seg" id="views"><button type="button" data-v="fit" aria-pressed="true">전체</button><button type="button" data-v="real" aria-pressed="false">실제 화질</button></div>
 <div id="stage"><div id="frame"><canvas id="view" tabindex="0" role="img" aria-label="미리보기. 끌거나 방향키로 사진과 글자를 옮길 수 있어요"></canvas><div id="mark" hidden></div><span id="sample">예시 이미지예요. 내 사진을 끌어다 놓아 보세요.</span></div></div>
 <div id="real" hidden></div><p id="safe">사진은 서버로 올라가지 않고 이 브라우저 안에서만 처리돼요.</p></div>
@@ -88,10 +89,11 @@ footer .seg+.seg,#mode{margin-top:8px}
 <div class="row" style="margin-top:0"><label for="w">가로(픽셀)<input class="in" id="w" type="number" inputmode="numeric" min="1" max="16000"></label><button type="button" id="link" aria-pressed="false" aria-label="원본 비율 유지" title="원본 비율 유지"><svg viewBox="0 0 24 24"><path d="M9 15l6-6M10 6l1.5-1.5a5 5 0 0 1 7 7L17 13M14 18l-1.5 1.5a5 5 0 0 1-7-7L7 11"/></svg></button><label for="h">세로(픽셀)<input class="in" id="h" type="number" inputmode="numeric" min="1" max="16000"></label></div>
 <div class="pair"><button type="button" id="orig">원본 크기</button><button type="button" id="half">절반 크기</button><button type="button" id="myadd">내 규격 추가</button></div>
 <div class="row" id="mybox" hidden><label for="myname">규격 이름<input class="in" id="myname" type="text" maxlength="30" placeholder="예: 여신티켓 섬네일"></label><button type="button" id="mysave">저장</button></div>
-<button type="button" id="mydel" class="mt" hidden>이 규격 지우기</button><p id="upnote"></p>
+<button type="button" id="mydel" class="mt" hidden>이 규격 지우기</button>
 <h2>사진 맞추기</h2>
 <div class="seg" id="fit"><button type="button" data-v="extend">배경 확장</button><button type="button" data-v="crop">잘라 채우기</button><button type="button" data-v="stretch">늘리기</button></div><p id="fitnote"></p>
 <div id="zoombox"><label class="mt" for="zoom">사진 크기 <output id="zoomv"></output><input id="zoom" type="range" min="20" max="300"></label><button type="button" id="center">가운데로 되돌리기</button></div>
+<div id="upbox"><p id="upnote"></p></div>
 </div>
 <div id="tab-back" hidden>
 <div id="bgsec"><h2>확장할 배경</h2>
@@ -122,25 +124,7 @@ footer .seg+.seg,#mode{margin-top:8px}
 <label class="mt" for="matte" id="mattebox">투명한 부분을 채울 색<input id="matte" type="color"></label>
 <div id="out"><p id="result" role="status"></p><p id="fit-ok" role="status" hidden></p></div>
 <button type="button" id="save" class="main">저장하기</button><p id="note" role="status"></p></footer></aside></div>
-<article class="read" id="read">
-<h2 style="margin-top:0">광고 이미지 크기를 맞추는 방법</h2>
-<ol><li><b>사진을 넣어요.</b> 버튼을 누르거나 파일을 화면에 끌어다 놓으세요.</li><li><b>광고 매체와 지면을 골라요.</b> 크기와 파일 형식, 최대 용량이 그 지면에 맞게 바뀌어요. 목록에 없으면 가로와 세로를 직접 넣으세요.</li><li><b>빈자리를 채우고 저장해요.</b> 사진과 지면의 비율이 다르면 배경 확장이나 잘라 채우기 중에 고르세요. 규격에 맞는지 확인한 결과가 저장 버튼 위에 나와요.</li></ol>
-<h2>비율이 다를 때는 이렇게 고르세요</h2>
-<p>세로 사진을 가로 배너에 넣으면 양옆이 비어요. 이때 사진을 억지로 늘리면 얼굴이나 제품이 찌그러져 보여요.</p>
-<ul><li><b>배경 확장:</b> 사진 전체를 보여 줘야 할 때 써요. 벽이나 하늘처럼 단순한 배경은 가장자리 잇기가, 복잡한 배경은 흐린 사진이 자연스러워요. 흰 배경 제품 사진은 단색이 가장 깔끔해요.</li><li><b>잘라 채우기:</b> 가장자리가 잘려도 되는 풍경이나 인테리어 사진에 좋아요. 미리보기를 끌어서 보일 부분을 정하세요.</li></ul>
-<h2>JPG, PNG, WebP 가운데 무엇으로 저장할까요</h2>
-<ul><li><b>JPG:</b> 사진이 들어간 배너에 알맞아요. 용량이 작고 광고 매체 대부분이 받아요. 투명한 배경은 담을 수 없어요.</li><li><b>PNG:</b> 로고나 글자가 많은 이미지, 배경이 투명해야 하는 이미지에 써요. 카카오 비즈보드처럼 투명 PNG만 받는 지면도 있어요.</li><li><b>WebP:</b> 홈페이지에 올릴 이미지에 좋아요. 광고 매체는 받지 않는 곳이 많으니 올리기 전에 확인하세요.</li></ul>
-<h2>용량 제한에 걸릴 때</h2>
-<p>용량 지정을 누르고 매체가 정한 값을 넣으면, 그 용량을 넘지 않는 가장 좋은 품질을 찾아 줘요. 품질이 많이 낮아졌다는 안내가 뜨면 글자나 무늬를 줄여 보세요. 배경이 단순할수록 같은 용량에서 더 선명해요.</p>
-<p>매체별 크기와 용량은 <a href="sizes">광고 이미지 사이즈 표</a>에 모아 두었어요.</p>
-<h2>자주 묻는 질문</h2>
-<h3>사진이 서버에 저장되나요?</h3><p>아니요. 사진을 열고 바꾸고 저장하는 일이 모두 보고 계신 브라우저 안에서 끝나요. 사진은 어디로도 전송되지 않아요.</p>
-<h3>크기를 키우면 화질이 좋아지나요?</h3><p>아니요. 비율과 색은 그대로 지키지만 원본에 없던 세밀함은 생기지 않아요. 원본보다 크게 만들면 화면에 몇 배로 키우는지 알려 드려요. 가능하면 더 큰 원본을 쓰세요.</p>
-<h3>PNG인데 용량이 안 줄어요.</h3><p>PNG는 품질 값이 없는 형식이에요. 용량을 지정하면 색 수를 줄여서 맞춰요. 사진이라면 JPG로 바꾸는 편이 훨씬 깨끗해요.</p>
-<h3>아이폰 사진(HEIC)이 안 열려요.</h3><p>크롬 같은 브라우저는 HEIC를 열지 못할 수 있어요. 사파리에서 열거나, 맥 미리보기에서 JPG로 내보낸 뒤 넣어 주세요.</p>
-<h3>찾는 매체가 목록에 없어요.</h3><p>가로와 세로를 직접 넣고 내 규격 추가를 누르면 다음에 목록에서 바로 고를 수 있어요. 규격은 쓰고 계신 브라우저에만 저장돼요.</p>
-</article>
-<div class="foot"><a href="./">변환기</a><a href="sizes">광고 이미지 사이즈 표</a><a href="privacy">개인정보 안내</a><div>강남언니, 바비톡, 네이버, 카카오 등의 이름은 각 회사의 것이고 이 사이트는 해당 회사와 관계가 없어요.</div></div>
+<div id="bar"><span>Copyright by LEE JONGMIN</span><a href="sizes">광고 이미지 사이즈 표</a><a href="privacy">개인정보 안내</a></div>
 <script>
 // 픽셀 계산부. 화면과 분리되어 있어 워커에서도, 메인에서도 같은 코드로 돈다.
 function photoCore() {
@@ -541,7 +525,7 @@ const size = n => n < 1e6 ? Math.max(1, Math.ceil(n / 1000)) + 'KB' : (n / 1e6).
 const capBytes = () => S.mode === 'size' && +S.limit > 0 ? Math.round(+S.limit * (S.unit === 'MB' ? 1e6 : 1e3)) : 0;
 let url = '';
 function showResult() {
-  $('result').textContent = `${fin.W} × ${fin.H}, ${FMT[fin.fmt][0]}, ${size(fin.blob.size)}`; verdict(); say(caution()); if (view === 'real') real();
+  $('result').textContent = `${fin.W} × ${fin.H}, ${FMT[fin.fmt][0]}, ${size(fin.blob.size)}`; verdict(); $('fit-ok').classList.remove('wait'); say(caution()); if (view === 'real') real();
 }
 function verdict() { // 고른 광고 규격에 맞는지 실제 파일로 확인
   const sp = specOf(), b = $('fit-ok'); b.hidden = !sp?.ad; if (b.hidden) return; const bad = [], n = fin.blob.size;
@@ -567,7 +551,7 @@ function real() {
   el.style.width = fin.W / Math.min(2, devicePixelRatio || 1) + 'px'; b.append(el);
 }
 function change(how = 'all') {
-  ver++; $('result').textContent = '저장할 파일을 만드는 중…'; $('fit-ok').hidden = true; if (how === 'text') paint(); else preview();
+  ver++; $('result').textContent = '저장할 파일을 만드는 중…'; $('fit-ok').classList.add('wait'); if (!specOf()?.ad) $('fit-ok').hidden = true; if (how === 'text') paint(); else preview();
   clearTimeout(timer); timer = setTimeout(() => finish().catch(fail), 450); sync(); remember();
 }
 function fail(e) { $('result').textContent = '이 설정으로는 파일을 만들지 못했어요.'; say(e?.message === 'encode' || e?.message === 'check' ? '브라우저가 이 크기를 감당하지 못한 것 같아요. 크기를 줄이거나 다른 형식을 골라 주세요.' : '잠시 뒤 다시 시도하거나 크기를 줄여 주세요.'); }
@@ -672,6 +656,11 @@ const tab = v => { press('tabs', v); for (const k of ['size', 'back', 'text']) $
 group('tabs', tab);
 const live = (id, k, num) => $(id).addEventListener('input', e => { S[k] = num ? +e.target.value : e.target.value; change(); });
 live('zoom', 'zoom', 1); live('bgc', 'bgc'); live('sharp', 'sharp', 1); live('q', 'q', 1); live('limit', 'limit'); live('matte', 'matte');
+// 막대를 잡고 있는 동안에는 아래 안내문이 바뀌어도 자리를 고정한다. 손잡이가 마우스에서 벗어나지 않게
+addEventListener('pointerdown', e => {
+  if (e.target.type !== 'range') return; const f = doc.querySelector('footer'); f.style.height = f.offsetHeight + 'px';
+  const off = () => { f.style.height = ''; for (const t of ['pointerup', 'pointercancel', 'blur']) removeEventListener(t, off); }; for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, off);
+});
 $('fname').oninput = e => { S.name = e.target.value; remember(); };
 $('center').onclick = () => { S.zoom = 100; S.px = S.py = 0; fields(); change(); };
 
@@ -750,8 +739,7 @@ async function start(d) {
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 
-{ // 글을 읽는 동안에는 저장 버튼이 화면을 따라다니지 않게
-  const io = new IntersectionObserver(e => document.body.classList.toggle('reading', e[0].isIntersecting)); io.observe(document.getElementById('read'));
+{
   // 사이즈 표에서 고른 지면으로 바로 시작
   const q = new URLSearchParams(location.search), p = SPECS.find(x => x.name === q.get('p')), i = +q.get('i'), plat = document.getElementById('plat'), slot = document.getElementById('slot');
   if (p?.items?.[i]) { const t = setInterval(() => { if (!document.getElementById('result').textContent) return; clearInterval(t); plat.value = p.name; plat.dispatchEvent(new Event('change')); slot.value = String(i); slot.dispatchEvent(new Event('change')); }, 80); }
