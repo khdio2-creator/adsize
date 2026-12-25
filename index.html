@@ -71,7 +71,7 @@ footer .seg+.seg,#mode{margin-top:8px}
 #bar{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;min-height:41px;padding:0 16px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}#bar a{color:inherit;text-decoration:none;padding:9px 0}#bar a:hover{color:var(--ink);text-decoration:underline}#bar span{margin-right:auto}
 #guide{display:grid;place-items:center;flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;font-weight:500;white-space:nowrap}#guide:hover{background:var(--soft)}
 @media(max-width:860px){#app{grid-template-columns:minmax(0,1fr) 336px}}
-@media(max-width:660px),(max-height:620px) and (max-width:860px){#app{display:block;height:auto}#guide{padding:0 10px;font-size:14px}}
+@media(max-width:660px),(max-height:620px) and (max-width:860px){#app{display:block;height:auto}body{padding-bottom:86px}#guide{padding:0 10px;font-size:14px}}
 </style><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"사진 크기 변환기","description":"강남언니, 바비톡, 네이버 GFA, 카카오모먼트, 모비온, 인스타그램 광고 이미지 크기를 골라 바로 맞추세요. 비율 유지, 배경 확장, 용량 지정, 한글 텍스트까지 설치 없이 무료로 쓸 수 있어요.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"url":"https://khdio2-creator.github.io/adsize/"}]</script></head><body><div id="app">
 <header><h1>사진 크기 변환기</h1><button type="button" id="pick" class="main">사진 넣기</button><input type="file" id="file" accept="image/*,.heic,.heif" hidden>
 <span id="name"><input id="fname" type="text" maxlength="80" aria-label="저장할 파일 이름" title="저장할 파일 이름"><span id="ext"></span></span><span id="info"></span>
